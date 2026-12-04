@@ -1,3 +1,6 @@
 [submodule "Vendor/libssh2"]
 	path = Vendor/libssh2
 	url = https://github.com/RuiNelson/libssh2.git
+[submodule "Vendor/zlib"]
+	path = Vendor/zlib
+	url = https://github.com/madler/zlib.git

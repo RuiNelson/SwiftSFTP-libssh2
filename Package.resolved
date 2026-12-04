@@ -1,0 +1,14 @@
+{
+  "originHash" : "07252d57e12bf3ce3465e5898408222cb6a0c91b2f212be3b9f4345975e64820",
+  "pins" : [
+    {
+      "identity" : "swiftsftp-openssl",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/RuiNelson/SwiftSFTP-OpenSSL.git",
+      "state" : {
+        "revision" : "fa07b0e3f5dc1023ba660128492d4e1658b93a94"
+      }
+    }
+  ],
+  "version" : 3
+}
