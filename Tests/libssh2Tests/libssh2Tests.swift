@@ -16,6 +16,18 @@ struct LibSSH2Tests {
         #expect(String(cString: version) == LIBSSH2_VERSION)
     }
 
+    @Test func `builds with ML-KEM and ML-DSA`() throws {
+        let options = try String(cString: #require(libssh2_build_options()))
+        #expect(options.contains("ML-KEM:on"))
+        #expect(options.contains("ML-DSA:on"))
+    }
+
+    @Test func `offers the ML-DSA-44/Ed25519 host key method`() throws {
+        let session = try #require(libssh2_session_init_ex(nil, nil, nil, nil))
+        defer { libssh2_session_free(session) }
+        #expect(libssh2_session_method_pref(session, LIBSSH2_METHOD_HOSTKEY, "ssh-mldsa44-ed25519") == 0)
+    }
+
     @Test func `new session has no server-sig-algs`() throws {
         #expect(libssh2_session_server_sign_algorithms(nil) == nil)
         let session = try #require(libssh2_session_init_ex(nil, nil, nil, nil))
